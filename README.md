@@ -27,7 +27,7 @@ It includes **centralized configuration**, **reusable utility classes**, **struc
 
 | Tool / Library | Purpose |
 |---------------|---------|
-| Java | Programming language |
+| Java 25 | Programming language and minimum build JDK |
 | Selenium WebDriver | UI automation |
 | TestNG | Test execution & management |
 | Maven | Build & dependency management |
