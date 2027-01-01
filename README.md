@@ -15,10 +15,10 @@ It includes **centralized configuration**, **reusable utility classes**, **struc
 - 🧪 TestNG-based execution with parallel run support  
 - 📊 Data-driven testing using JSON and Excel  
 - 🌐 Cross-browser execution support  
-- ⚙️ Centralized configuration via `config.properties`  
+- ⚙️ Centralized configuration via `src/main/resources/config.properties`
 - 📈 Extent Reports with logs and screenshots  
 - 📦 Maven build & dependency management  
-- 🤝 CI/CD ready (Jenkins / GitHub Actions)  
+- 🤝 Maven-based test execution for CI integration
 - 🐳 Dockerized Selenium Grid support  
 
 ---
@@ -34,7 +34,7 @@ It includes **centralized configuration**, **reusable utility classes**, **struc
 | Extent Reports | Reporting |
 | Log4j2 | Logging |
 | Apache POI | Excel handling |
-| Jackson / Gson | JSON handling |
+| Gson | JSON handling |
 | Docker | Distributed test execution |
 
 ---
@@ -45,7 +45,7 @@ It includes **centralized configuration**, **reusable utility classes**, **struc
 - Mozilla Firefox  
 - Microsoft Edge  
 
-> Browser selection is configurable via `config.properties` or TestNG XML files.
+> Execution environment settings are in `config.properties`; browser and operating system selection are in TestNG XML files.
 
 ---
 
@@ -77,20 +77,7 @@ mvn clean test
 
 ## 🔄 CI/CD Integration
 
-This framework is designed to run seamlessly in **CI/CD pipelines**.
-
-### Jenkins
-- Uses pipeline-based execution via `Jenkinsfile`
-- Executes tests using Maven
-- Archives Extent Reports and logs as build artifacts
-
-```bash
-mvn clean test
-```
-
-### GitHub Actions
-- Can be executed using a workflow under `.github/workflows`
-- Supports headless, parallel, and cross-browser execution
+The repository does not currently include a Jenkins pipeline or a GitHub Actions workflow. The Maven command above can be used as the test step when adding either CI configuration.
 
 ---
 
@@ -113,12 +100,13 @@ http://localhost:4444
 
 ### ▶️ Execute Tests on Grid
 
-Update `config.properties`:
+Update `src/main/resources/config.properties`:
 ```properties
-execution=remote
-gridUrl=http://localhost:4444/wd/hub
-browser=chrome
+exe_env=remote
+grid_url=http://localhost:4444/wd/hub
 ```
+
+Choose the browser and operating system through the selected TestNG suite XML.
 
 Run:
 ```bash
@@ -141,26 +129,23 @@ hybrid-automation-framework/
 ├── README.md
 ├── pom.xml
 ├── docker-compose.yaml
-├── Jenkinsfile
-│
 ├── src
 │   ├── main
 │   │   ├── java
 │   │   │   └── com.framework
-│   │   │       ├── base          # BaseTest, BasePage
+│   │   │       ├── base          # BaseTest
 │   │   │       ├── components    # Reusable UI components
+│   │   │       ├── constants     # Timeout constants
 │   │   │       ├── driver        # WebDriver factory & manager
 │   │   │       ├── model         # POJOs for test data
 │   │   │       ├── pages         # Page Object classes
 │   │   │       └── utils
-│   │   │           ├── config    # Configuration readers
 │   │   │           ├── data      # Data providers & readers
 │   │   │           ├── helpers   # Common utilities
 │   │   │           └── reports   # Extent report listener
 │   │   │
 │   │   └── resources
-│   │       ├── config
-│   │       │   └── config.properties
+│   │       ├── config.properties
 │   │       └── log4j2.xml
 │   │
 │   └── test
@@ -170,8 +155,7 @@ hybrid-automation-framework/
 │       │       ├── registration
 │       │       ├── search
 │       │       ├── cart
-│       │       ├── checkout
-│       │       └── regression
+│       │       └── purchase
 │       │
 │       └── resources
 │           ├── testdata          # JSON / Excel test data

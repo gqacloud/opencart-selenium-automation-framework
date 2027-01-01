@@ -3,6 +3,8 @@ package com.framework.utils.data;
 import java.io.IOException;
 import org.testng.annotations.DataProvider;
 
+import com.framework.base.BaseTest;
+
 public class DataProviders {
 
     // ======================================================
@@ -12,8 +14,7 @@ public class DataProviders {
     @DataProvider(name = "LoginData")
     public Object[][] getLoginData() throws IOException {
 
-        // Always use a dynamic project path
-        String path = System.getProperty("user.dir") + "/testData/Users.xlsx";
+        String path = BaseTest.EXCEL_PATH;
         String sheetName = "LoginData";
 
         ExcelUtility2 xlutil = new ExcelUtility2(path);

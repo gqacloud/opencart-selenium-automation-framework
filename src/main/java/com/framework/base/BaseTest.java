@@ -117,10 +117,6 @@ public class BaseTest {
 			throw new IllegalArgumentException("Invalid exe_env (Use: local / remote)");
 		}
 
-		// 🔥 LOCK METADATA INTO DRIVER MANAGER
-		DriverManager.setRunMode(headless, incognito);
-		DriverManager.setDriver(DriverManager.getDriver(), browserName);
-
 		WebDriver driver = DriverManager.getDriver();
 
 		driver.manage().timeouts().pageLoadTimeout(TimeoutConstants.PAGE_LOAD_TIMEOUT);
