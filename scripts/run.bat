@@ -1,3 +1,3 @@
-cd /d E:\Automation\eclipse-workspace\hybrid-automation-framework
+cd /d E:\Automation\eclipse-workspace\opencart-selenium-automation-framework
 
 mvn clean test

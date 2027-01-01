@@ -4,7 +4,7 @@
 
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.qafox.automation</groupId>
-	<artifactId>hybrid-automation-framework</artifactId>
+	<artifactId>opencart-selenium-automation-framework</artifactId>
 	<version>1.1.0</version>
 
 	<properties>

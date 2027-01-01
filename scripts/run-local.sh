@@ -1,7 +1,7 @@
 #!/bin/bash
 
 echo "======================================"
-echo " Running Hybrid Automation Framework"
+echo " Running OpenCart Selenium Automation Framework"
 echo " Environment : QA"
 echo " Browser     : Chrome"
 echo " Run Mode    : LOCAL"

@@ -1,4 +1,4 @@
-# Hybrid Automation Framework
+# OpenCart Selenium Automation Framework
 
 A scalable and maintainable **Hybrid Selenium Automation Framework** built using **Java, Selenium WebDriver, TestNG, and Maven**.
 
@@ -124,7 +124,7 @@ docker-compose down
 ## 🧬 Project Structure
 
 ```text
-hybrid-automation-framework/
+opencart-selenium-automation-framework/
 │
 ├── README.md
 ├── pom.xml
