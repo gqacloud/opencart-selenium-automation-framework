@@ -1,5 +1,7 @@
 # OpenCart Selenium Automation Framework
 
+[![CI](https://github.com/gqacloud/opencart-selenium-automation-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/gqacloud/opencart-selenium-automation-framework/actions/workflows/ci.yml)
+
 A scalable and maintainable **Hybrid Selenium Automation Framework** built using **Java, Selenium WebDriver, TestNG, and Maven**.
 
 The framework follows **Page Object Model (POM)** principles, supports **data-driven testing using JSON and Excel**, enables **cross-browser execution**, and uses **thread-safe WebDriver management** for parallel execution.
@@ -91,7 +93,15 @@ In Eclipse, add the same variables to the test Run Configuration's **Environment
 
 ## 🔄 CI/CD Integration
 
-The repository does not currently include a Jenkins pipeline or a GitHub Actions workflow. The Maven command above can be used as the test step when adding either CI configuration.
+GitHub Actions runs the Java 25 smoke suite on pushes and pull requests targeting `main`, and can also be started manually from the Actions tab. The suite runs `rejectsInvalidCredentials` and `rejectsEmptyCredentials` in headless browser mode; it does not require test-account secrets. Surefire reports are uploaded as a workflow artifact, including when tests fail.
+
+To run the same smoke suite locally:
+
+```bash
+mvn --batch-mode -Dheadless=true -Dsurefire.suiteXmlFiles=src/test/resources/testng/ci-smoke.xml test
+```
+
+The workflow status appears in the badge above and in the repository's Actions tab.
 
 ---
 
@@ -197,3 +207,4 @@ opencart-selenium-automation-framework/
 - Follows industry best practices
 - Suitable for real-world automation projects
 - Easy to scale, maintain, and integrate into CI/CD pipelines
+
