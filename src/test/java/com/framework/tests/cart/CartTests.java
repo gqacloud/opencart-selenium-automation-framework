@@ -47,7 +47,7 @@ public class CartTests extends BaseTest {
 	// ======================================================
 	// SCENARIO 1: Verify Product Is Added to Cart
 	// ======================================================
-	@Test(groups = { "Smoke", "Regression", "Cart", "CoreFlow" })
+	@Test(groups = { "Regression", "Cart" })
 	public void showsAddedProduct() {
 
 		ProductData data = JsonDataReader.loadJson(JSON_PATH, ProductData.class);
@@ -116,7 +116,7 @@ public class CartTests extends BaseTest {
 	// ======================================================
 	// SCENARIO 5: Proceed to Checkout from Cart
 	// ======================================================
-	@Test(groups = { "Regression", "Cart", "Checkout", "CoreFlow" })
+	@Test(groups = { "Regression", "Cart", "Checkout" })
 	public void opensCheckoutFromCart() {
 
 		ProductData data = JsonDataReader.loadJson(JSON_PATH, ProductData.class);

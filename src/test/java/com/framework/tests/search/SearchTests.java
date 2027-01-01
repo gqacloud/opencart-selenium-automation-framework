@@ -30,7 +30,7 @@ public class SearchTests extends BaseTest {
 	// ======================================================
 	// SCENARIO 1: Search Product with Valid Data (POSITIVE)
 	// ======================================================
-	@Test(groups = { "Smoke", "Regression", "Search", "CoreFlow" })
+	@Test(groups = { "Regression", "Search" })
 	public void returnsResultsForValidProduct() {
 
 		ProductData searchData = JsonDataReader.loadJson(JSON_PATH, ProductData.class);

@@ -13,7 +13,7 @@ public class RegistrationTests extends BaseTest {
 	// ======================================================
 	// SCENARIO 1: Valid Account Registration (Positive)
 	// ======================================================
-	@Test(groups = { "Smoke", "Regression", "CoreFlow", "Registration" })
+	@Test(groups = { "Regression", "Registration" })
 	public void registersWithValidDetails() {
 
 		HomePage homePage = new HomePage();

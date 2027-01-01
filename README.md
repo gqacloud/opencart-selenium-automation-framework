@@ -61,11 +61,13 @@ It includes **centralized configuration**, **reusable utility classes**, **struc
 
 ## 🚀 How to Run Tests
 
-### ▶️ Run via TestNG XML (Recommended)
+### ▶️ Available TestNG suites
 
-1. Navigate to `src/test/resources/testng`
-2. Right-click on any TestNG XML file (e.g. `master.xml`)
-3. Select **Run As → TestNG Suite**
+- `master.xml` — full regression suite in Chrome; this is the suite used by `mvn clean test`.
+- `ci-smoke.xml` — two credential-free login checks used by GitHub Actions.
+- `crossbrowser.xml` — full regression suite in Chrome, Edge, and Firefox. The three browser runs are intentional.
+
+To run one in Eclipse, right-click the suite XML and choose **Run As → TestNG Suite**.
 
 ---
 
@@ -207,4 +209,3 @@ opencart-selenium-automation-framework/
 - Follows industry best practices
 - Suitable for real-world automation projects
 - Easy to scale, maintain, and integrate into CI/CD pipelines
-

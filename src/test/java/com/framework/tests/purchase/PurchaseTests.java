@@ -18,7 +18,7 @@ public class PurchaseTests extends BaseTest {
 	// ======================================================
 	// SCENARIO: End-to-End Purchase Flow
 	// ======================================================
-	@Test(groups = { "Smoke", "Regression", "CoreFlow", "E2E", "Purchase", "Checkout" })
+	@Test(groups = { "Regression", "E2E", "Purchase", "Checkout" })
 	public void completesPurchase() {
 		String email = testAccountEmail();
 		String password = testAccountPassword();

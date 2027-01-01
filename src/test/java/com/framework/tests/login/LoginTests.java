@@ -14,7 +14,7 @@ public class LoginTests extends BaseTest {
 	// POSITIVE SCENARIOS
 	// ===============================
 
-	@Test(groups = { "Smoke", "Sanity", "Regression", "Login", "CoreFlow" })
+	@Test(groups = { "Regression", "Login" })
 	public void loginWithValidCredentials() {
 		String email = testAccountEmail();
 		String password = testAccountPassword();

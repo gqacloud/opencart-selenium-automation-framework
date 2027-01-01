@@ -31,7 +31,7 @@ public class ProductDetailsTests extends BaseTest {
 	// ======================================================
 	// SCENARIO 1: Verify Product Details (POSITIVE)
 	// ======================================================
-	@Test(groups = { "Smoke", "Regression", "Product", "CoreFlow" })
+	@Test(groups = { "Regression", "Product" })
 	public void showsProductDetails() {
 
 		// -------------------- Test Data --------------------
@@ -59,7 +59,7 @@ public class ProductDetailsTests extends BaseTest {
 	// ======================================================
 	// SCENARIO 2: Add Product to Cart from Details Page
 	// ======================================================
-	@Test(groups = { "Regression", "Product", "CoreFlow" })
+	@Test(groups = { "Regression", "Product" })
 	public void addsProductFromDetailsPage() {
 
 		// -------------------- Test Data --------------------
