@@ -30,7 +30,7 @@ public class ProductDetailsTests extends BaseTest {
 	// SCENARIO 1: Verify Product Details (POSITIVE)
 	// ======================================================
 	@Test(groups = { "Smoke", "Regression", "Product", "CoreFlow" })
-	public void shouldDisplayCorrectProductDetails() {
+	public void showsProductDetails() {
 
 		// -------------------- Test Data --------------------
 		ProductData data = JsonDataReader.loadJson(JSON_PATH, ProductData.class);
@@ -58,7 +58,7 @@ public class ProductDetailsTests extends BaseTest {
 	// SCENARIO 2: Add Product to Cart from Details Page
 	// ======================================================
 	@Test(groups = { "Regression", "Product", "CoreFlow" })
-	public void shouldAddProductToCartFromProductDetailsPage() {
+	public void addsProductFromDetailsPage() {
 
 		// -------------------- Test Data --------------------
 		ProductData data = JsonDataReader.loadJson(JSON_PATH, ProductData.class);

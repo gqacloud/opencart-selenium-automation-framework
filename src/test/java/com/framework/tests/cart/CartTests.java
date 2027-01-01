@@ -31,7 +31,7 @@ public class CartTests extends BaseTest {
 	// ======================================================
 	// COMMON FLOW: Add Product to Cart
 	// ======================================================
-	private void shouldAddProductToCartSuccessfully(ProductData data) {
+	private void addProductToCart(ProductData data) {
 
 		SearchPage search = new SearchPage();
 		search.searchProduct(data.getProductName(), data.getProductCategory(), true);
@@ -46,12 +46,12 @@ public class CartTests extends BaseTest {
 	// SCENARIO 1: Verify Product Is Added to Cart
 	// ======================================================
 	@Test(groups = { "Smoke", "Regression", "Cart", "CoreFlow" })
-	public void shouldDisplayProductInCartAfterAdding() {
+	public void showsAddedProduct() {
 
 		ProductData data = JsonDataReader.loadJson(JSON_PATH, ProductData.class);
 
 		loginToApplication();
-		shouldAddProductToCartSuccessfully(data);
+		addProductToCart(data);
 
 		CartPage cart = new CartPage();
 		cart.clickOnCartHeader();
@@ -63,12 +63,12 @@ public class CartTests extends BaseTest {
 	// SCENARIO 2: Verify Product Quantity in Cart
 	// ======================================================
 	@Test(groups = { "Regression", "Cart" })
-	public void shouldUpdateProductQuantityCorrectlyInCart() {
+	public void updatesProductQuantity() {
 
 		ProductData data = JsonDataReader.loadJson(JSON_PATH, ProductData.class);
 
 		loginToApplication();
-		shouldAddProductToCartSuccessfully(data);
+		addProductToCart(data);
 
 		CartPage cart = new CartPage();
 		cart.clickOnCartHeader();
@@ -80,12 +80,12 @@ public class CartTests extends BaseTest {
 	// SCENARIO 3: Verify Product Total Price in Cart
 	// ======================================================
 	@Test(groups = { "Regression", "Cart" })
-	public void shouldCalculateCorrectTotalPriceInCart() {
+	public void calculatesCartTotal() {
 
 		ProductData data = JsonDataReader.loadJson(JSON_PATH, ProductData.class);
 
 		loginToApplication();
-		shouldAddProductToCartSuccessfully(data);
+		addProductToCart(data);
 
 		CartPage cart = new CartPage();
 		cart.clickOnCartHeader();
@@ -98,12 +98,12 @@ public class CartTests extends BaseTest {
 	// SCENARIO 4: Verify Cart Is Not Empty After Adding Product
 	// ======================================================
 	@Test(groups = { "Regression", "Cart" })
-	public void shouldNotAllowCartToBeEmptyAfterAddingProduct() {
+	public void keepsCartNonEmptyAfterAdd() {
 
 		ProductData data = JsonDataReader.loadJson(JSON_PATH, ProductData.class);
 
 		loginToApplication();
-		shouldAddProductToCartSuccessfully(data);
+		addProductToCart(data);
 
 		CartPage cart = new CartPage();
 		cart.clickOnCartHeader();
@@ -115,12 +115,12 @@ public class CartTests extends BaseTest {
 	// SCENARIO 5: Proceed to Checkout from Cart
 	// ======================================================
 	@Test(groups = { "Regression", "Cart", "Checkout", "CoreFlow" })
-	public void shouldProceedToCheckoutFromCart() {
+	public void opensCheckoutFromCart() {
 
 		ProductData data = JsonDataReader.loadJson(JSON_PATH, ProductData.class);
 
 		loginToApplication();
-		shouldAddProductToCartSuccessfully(data);
+		addProductToCart(data);
 
 		CartPage cart = new CartPage();
 		cart.clickOnCartHeader();

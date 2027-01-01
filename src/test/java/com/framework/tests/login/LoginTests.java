@@ -15,7 +15,7 @@ public class LoginTests extends BaseTest {
 	// ===============================
 
 	@Test(groups = { "Smoke", "Sanity", "Regression", "Login", "CoreFlow" })
-	public void shouldLoginSuccessfullyWithValidCredentials() {
+	public void loginWithValidCredentials() {
 
 		HomePage homePage = new HomePage();
 		homePage.clickOnMyAccount();
@@ -34,7 +34,7 @@ public class LoginTests extends BaseTest {
 	// ===============================
 
 	@Test(groups = { "Regression", "Negative", "Login" })
-	public void shouldNotLoginWhenInvalidCredentialsProvided() {
+	public void rejectsInvalidCredentials() {
 
 		HomePage homePage = new HomePage();
 		homePage.clickOnMyAccount();
@@ -47,7 +47,7 @@ public class LoginTests extends BaseTest {
 	}
 
 	@Test(groups = { "Regression", "Negative", "Login" })
-	public void shouldNotLoginWhenCredentialsAreEmpty() {
+	public void rejectsEmptyCredentials() {
 
 		HomePage homePage = new HomePage();
 		homePage.clickOnMyAccount();
@@ -61,7 +61,7 @@ public class LoginTests extends BaseTest {
 
 	@Test(dataProvider = "LoginData", dataProviderClass = com.framework.utils.data.DataProviders.class, groups = {
 			"Regression", "Login", "DataDriven", "Negative" })
-	public void shouldLoginBasedOnProvidedCredentials(String email, String password, String expectedResult) {
+	public void validatesLoginDataCases(String email, String password, String expectedResult) {
 
 		HomePage homePage = new HomePage();
 		homePage.clickOnMyAccount();

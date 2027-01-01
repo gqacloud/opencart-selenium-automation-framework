@@ -19,7 +19,7 @@ public class PurchaseTests extends BaseTest {
 	// SCENARIO: End-to-End Purchase Flow
 	// ======================================================
 	@Test(groups = { "Smoke", "Regression", "CoreFlow", "E2E", "Purchase", "Checkout" })
-	public void shouldPurchaseProductSuccessfully() {
+	public void completesPurchase() {
 
 		// -------------------- Login --------------------
 		HomePage homePage = new HomePage();

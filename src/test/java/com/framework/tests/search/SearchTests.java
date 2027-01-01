@@ -29,7 +29,7 @@ public class SearchTests extends BaseTest {
 	// SCENARIO 1: Search Product with Valid Data (POSITIVE)
 	// ======================================================
 	@Test(groups = { "Smoke", "Regression", "Search", "CoreFlow" })
-	public void shouldReturnResultsWhenSearchingWithValidProduct() {
+	public void returnsResultsForValidProduct() {
 
 		ProductData searchData = JsonDataReader.loadJson(JSON_PATH, ProductData.class);
 
@@ -46,7 +46,7 @@ public class SearchTests extends BaseTest {
 	// SCENARIO 2: Search with Invalid Product (NEGATIVE)
 	// ======================================================
 	@Test(groups = { "Regression", "Negative", "Search" })
-	public void shouldShowNoResultsWhenSearchingWithInvalidProduct() {
+	public void returnsNoResultsForUnknownProduct() {
 
 		ProductData searchData = JsonDataReader.loadJson(JSON_PATH, ProductData.class);
 
@@ -63,7 +63,7 @@ public class SearchTests extends BaseTest {
 	// SCENARIO 3: Search with Empty Product Name (NEGATIVE)
 	// ======================================================
 	@Test(groups = { "Regression", "Negative", "Search" })
-	public void shouldShowValidationMessageWhenSearchKeywordIsEmpty() {
+	public void showsValidationForEmptyKeyword() {
 
 		loginToApplication();
 
@@ -78,7 +78,7 @@ public class SearchTests extends BaseTest {
 	// SCENARIO 4: Search with Category Only (EDGE CASE)
 	// ======================================================
 	@Test(groups = { "Regression", "Negative", "Search" })
-	public void shouldNotPerformSearchWhenSearchKeywordIsEmpty() {
+	public void doesNotSubmitEmptySearch() {
 
 		ProductData searchData = JsonDataReader.loadJson(JSON_PATH, ProductData.class);
 

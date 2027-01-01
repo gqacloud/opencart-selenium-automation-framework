@@ -14,7 +14,7 @@ public class RegistrationTests extends BaseTest {
 	// SCENARIO 1: Valid Account Registration (Positive)
 	// ======================================================
 	@Test(groups = { "Smoke", "Regression", "CoreFlow", "Registration" })
-	public void shouldRegisterAccountSuccessfullyWithValidDetails() {
+	public void registersWithValidDetails() {
 
 		HomePage homePage = new HomePage();
 		RegisterAccount accountPage = new RegisterAccount();
@@ -49,7 +49,7 @@ public class RegistrationTests extends BaseTest {
 	// SCENARIO 2: Registration Without Accepting Policy
 	// ======================================================
 	@Test(groups = { "Regression", "Negative", "Registration" })
-	public void shouldNotRegisterAccountWhenPolicyIsNotAccepted() {
+	public void rejectsRegistrationWithoutPolicy() {
 
 		HomePage homePage = new HomePage();
 		RegisterAccount accountPage = new RegisterAccount();
@@ -84,7 +84,7 @@ public class RegistrationTests extends BaseTest {
 	// SCENARIO 3: Registration With Existing Email
 	// ======================================================
 	@Test(groups = { "Regression", "Negative", "Registration" })
-	public void shouldNotRegisterAccountWhenEmailAlreadyExists() {
+	public void rejectsDuplicateEmail() {
 
 		HomePage homePage = new HomePage();
 		RegisterAccount accountPage = new RegisterAccount();
@@ -119,7 +119,7 @@ public class RegistrationTests extends BaseTest {
 	// SCENARIO 4: Registration With Mismatched Passwords
 	// ======================================================
 	@Test(groups = { "Regression", "Negative", "Registration" })
-	public void shouldNotRegisterAccountWhenPasswordsDoNotMatch() {
+	public void rejectsMismatchedPasswords() {
 
 		HomePage homePage = new HomePage();
 		RegisterAccount accountPage = new RegisterAccount();
@@ -153,7 +153,7 @@ public class RegistrationTests extends BaseTest {
 	// SCENARIO 5: Registration With Empty Mandatory Fields
 	// ======================================================
 	@Test(groups = { "Regression", "Negative", "Registration" })
-	public void shouldNotRegisterAccountWhenMandatoryFieldsAreMissing() {
+	public void requiresMandatoryFields() {
 
 		HomePage homePage = new HomePage();
 		RegisterAccount accountPage = new RegisterAccount();
