@@ -2,65 +2,67 @@ package com.framework.utils.reports;
 
 import java.io.File;
 import java.text.SimpleDateFormat;
-import java.util.Arrays;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.Date;
-import java.util.TimeZone;
+import java.util.Locale;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.testng.*;
+import org.testng.ISuite;
+import org.testng.ISuiteListener;
+import org.testng.ITestListener;
+import org.testng.ITestResult;
 
-import com.aventstack.extentreports.*;
-import com.aventstack.extentreports.reporter.*;
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.MediaEntityBuilder;
+import com.aventstack.extentreports.Status;
+import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.aventstack.extentreports.reporter.configuration.Theme;
 import com.framework.base.BaseTest;
 import com.framework.driver.DriverManager;
 
-public class ExtentReportListener implements ITestListener {
+public class ExtentReportListener implements ITestListener, ISuiteListener {
 
-    private static final Logger logger =
-            LogManager.getLogger("TEST-LIFECYCLE");
+    private static final Logger logger = LogManager.getLogger("TEST-LIFECYCLE");
+    private static final DateTimeFormatter REPORT_TIMESTAMP =
+            DateTimeFormatter.ofPattern("yyyy.MM.dd.HH.mm.ss.SSS", Locale.ROOT)
+                    .withZone(ZoneId.of("America/New_York"));
 
+    private final ThreadLocal<ExtentTest> test = new ThreadLocal<>();
     private ExtentReports extent;
-    private ExtentSparkReporter spark;
-
-    private static final ThreadLocal<ExtentTest> test =
-            new ThreadLocal<>();
 
     private ExtentTest getTest() {
         return test.get();
     }
 
     @Override
-    public void onStart(ITestContext context) {
+    public void onStart(ISuite suite) {
+        File reportDirectory = new File("./reports");
+        if (!reportDirectory.exists() && !reportDirectory.mkdirs()) {
+            throw new IllegalStateException(
+                    "Could not create report directory: " + reportDirectory.getAbsolutePath());
+        }
 
-        TimeZone.setDefault(TimeZone.getTimeZone("America/New_York"));
-        new File("./reports/").mkdirs();
-
-        String time =
-                new SimpleDateFormat("yyyy.MM.dd.HH.mm.ss")
-                        .format(new Date());
-
-        spark = new ExtentSparkReporter(
-                "./reports/Test-Report-" + time + ".html");
+        String suiteName = suite.getName().replaceAll("[^A-Za-z0-9._-]", "_");
+        String timestamp = REPORT_TIMESTAMP.format(Instant.now());
+        ExtentSparkReporter spark = new ExtentSparkReporter(
+                "./reports/Test-Report-" + suiteName + "-" + timestamp + ".html");
 
         spark.config().setTheme(Theme.STANDARD);
-        spark.config().setDocumentTitle("Automation Report");
-        spark.config().setTimeStampFormat(
-                "MMM dd, yyyy hh:mm:ss a z");
+        spark.config().setDocumentTitle("Automation Report - " + suite.getName());
+        spark.config().setTimeStampFormat("MMM dd, yyyy hh:mm:ss a z");
 
         extent = new ExtentReports();
         extent.attachReporter(spark);
-
+        extent.setSystemInfo("Suite", suite.getName());
         extent.setSystemInfo("OS", System.getProperty("os.name"));
         extent.setSystemInfo("Java", System.getProperty("java.version"));
-        String qaName =
-                System.getProperty(
-                        "qa.name",
-                        System.getProperty("user.name")
-                );
-
-        extent.setSystemInfo("QA Engineer", qaName);
+        extent.setSystemInfo(
+                "QA Engineer",
+                System.getProperty("qa.name", System.getProperty("user.name")));
     }
 
     @Override
@@ -69,14 +71,12 @@ public class ExtentReportListener implements ITestListener {
         result.setAttribute("startTime",
                 System.currentTimeMillis());
 
-        String name =
-                result.getTestClass().getRealClass().getSimpleName()
-                        + "." + result.getMethod().getMethodName();
+        String name = result.getTestClass().getRealClass().getSimpleName()
+                + "." + result.getMethod().getMethodName();
 
-        if (result.getParameters().length > 0) {
-            name += Arrays.toString(result.getParameters());
+        if (extent == null) {
+            throw new IllegalStateException("Extent report was not initialized for the suite.");
         }
-
         ExtentTest et = extent.createTest(name);
         et.assignCategory(result.getMethod().getGroups());
 
@@ -92,36 +92,46 @@ public class ExtentReportListener implements ITestListener {
 
     @Override
     public void onTestSuccess(ITestResult result) {
-        logResult(result, Status.PASS, null);
-        test.remove();
+        try {
+            logResult(result, Status.PASS, null);
+        } finally {
+            test.remove();
+        }
     }
 
     @Override
     public void onTestFailure(ITestResult result) {
-        logResult(result, Status.FAIL, result.getThrowable());
+        try {
+            logResult(result, Status.FAIL, result.getThrowable());
 
-        String path =
-                BaseTest.captureScreen(
-                        result.getMethod().getMethodName());
-
-        if (getTest() != null && path != null && !path.isBlank()) {
-            getTest().fail("Screenshot",
-                    MediaEntityBuilder
-                            .createScreenCaptureFromPath(path)
-                            .build());
-        } else {
-            logger.warn("Skipping screenshot attachment because no screenshot path was produced");
+            String path = BaseTest.captureScreen(result.getMethod().getMethodName());
+            if (getTest() != null && path != null && !path.isBlank()) {
+                getTest().fail("Screenshot",
+                        MediaEntityBuilder.createScreenCaptureFromPath(path).build());
+            } else {
+                logger.warn("Skipping screenshot attachment because no screenshot path was produced");
+            }
+        } catch (Exception e) {
+            logger.error("Could not add failure details to the Extent report", e);
+        } finally {
+            test.remove();
         }
     }
 
     @Override
     public void onTestSkipped(ITestResult result) {
-        logResult(result, Status.SKIP, result.getThrowable());
+        try {
+            logResult(result, Status.SKIP, result.getThrowable());
+        } finally {
+            test.remove();
+        }
     }
 
     @Override
-    public void onFinish(ITestContext context) {
-        extent.flush();
+    public void onFinish(ISuite suite) {
+        if (extent != null) {
+            extent.flush();
+        }
         test.remove();
     }
 

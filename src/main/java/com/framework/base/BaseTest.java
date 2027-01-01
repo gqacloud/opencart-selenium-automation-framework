@@ -8,6 +8,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Properties;
 import java.util.TimeZone;
+import java.util.UUID;
 
 import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.LogManager;
@@ -222,23 +223,23 @@ public class BaseTest {
 		WebDriver driver = DriverManager.getDriver();
 
 		String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
-
-		File srcFile = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
-
 		String screenshotDir = USER_DIR + "/reports/screenshots/";
 
 		new File(screenshotDir).mkdirs();
 
-		String fileName = testName + "_" + timeStamp + ".png";
+		String safeTestName = testName.replaceAll("[^A-Za-z0-9._-]", "_");
+		String fileName = safeTestName + "_" + timeStamp + "_" + Thread.currentThread().getId()
+				+ "_" + UUID.randomUUID().toString().substring(0, 8) + ".png";
 
 		String fullPath = screenshotDir + fileName;
 
 		try {
+			File srcFile = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
 			FileUtils.copyFile(srcFile, new File(fullPath));
+			return "screenshots/" + fileName;
 		} catch (Exception e) {
 			logger.error("Screenshot failed", e);
+			return "";
 		}
-
-		return "screenshots/" + fileName;
 	}
 }
