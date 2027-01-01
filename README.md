@@ -73,6 +73,20 @@ It includes **centralized configuration**, **reusable utility classes**, **struc
 mvn clean test
 ```
 
+### Test account credentials
+
+Tests that sign in or verify an existing account use `OPENCART_TEST_EMAIL` and `OPENCART_TEST_PASSWORD` from the process environment. Tests that need an account are skipped when these variables are missing.
+
+In PowerShell, set them for the current terminal before running Maven:
+
+```powershell
+$env:OPENCART_TEST_EMAIL = "your-test-account-email"
+$env:OPENCART_TEST_PASSWORD = "your-test-account-password"
+mvn clean test
+```
+
+In Eclipse, add the same variables to the test Run Configuration's **Environment** tab. For CI, store them as repository or organization secrets and pass them to the test job as environment variables.
+
 ---
 
 ## 🔄 CI/CD Integration

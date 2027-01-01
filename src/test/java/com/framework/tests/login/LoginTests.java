@@ -16,13 +16,15 @@ public class LoginTests extends BaseTest {
 
 	@Test(groups = { "Smoke", "Sanity", "Regression", "Login", "CoreFlow" })
 	public void loginWithValidCredentials() {
+		String email = testAccountEmail();
+		String password = testAccountPassword();
 
 		HomePage homePage = new HomePage();
 		homePage.clickOnMyAccount();
 		homePage.clickOnLogin();
 
 		LoginPage loginPage = new LoginPage();
-		loginPage.login(prop.getProperty("email"), prop.getProperty("password"));
+		loginPage.login(email, password);
 
 		MyAccountPage accountPage = new MyAccountPage();
 		Assert.assertTrue(accountPage.isMyAccountMsgDisplayed(), "Valid login failed");

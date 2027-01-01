@@ -16,13 +16,15 @@ public class SearchTests extends BaseTest {
 	// COMMON PRE-CONDITION: Login
 	// ======================================================
 	private void loginToApplication() {
+		String email = testAccountEmail();
+		String password = testAccountPassword();
 
 		HomePage homePage = new HomePage();
 		homePage.clickOnMyAccount();
 		homePage.clickOnLogin();
 
 		LoginPage loginPage = new LoginPage();
-		loginPage.login(prop.getProperty("email"), prop.getProperty("password"));
+		loginPage.login(email, password);
 	}
 
 	// ======================================================

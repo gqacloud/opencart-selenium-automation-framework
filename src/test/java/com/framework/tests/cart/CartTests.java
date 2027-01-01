@@ -19,13 +19,15 @@ public class CartTests extends BaseTest {
 	// COMMON PRE-CONDITION: Login
 	// ======================================================
 	private void loginToApplication() {
+		String email = testAccountEmail();
+		String password = testAccountPassword();
 
 		HomePage home = new HomePage();
 		home.clickOnMyAccount();
 		home.clickOnLogin();
 
 		LoginPage login = new LoginPage();
-		login.login(prop.getProperty("email"), prop.getProperty("password"));
+		login.login(email, password);
 	}
 
 	// ======================================================

@@ -21,6 +21,7 @@ import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.ITestResult;
+import org.testng.SkipException;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeMethod;
@@ -87,7 +88,11 @@ public class BaseTest {
 		// -----------------------------------------------------------
 		if (prop == null) {
 			prop = new Properties();
-			prop.load(new FileReader(CONFIG_PATH));
+			try (FileReader configReader = new FileReader(CONFIG_PATH)) {
+				prop.load(configReader);
+			}
+			loadEnvironmentProperty("email", "OPENCART_TEST_EMAIL");
+			loadEnvironmentProperty("password", "OPENCART_TEST_PASSWORD");
 		}
 
 		String exeEnv = prop.getProperty("exe_env").trim();
@@ -136,6 +141,32 @@ public class BaseTest {
 		}
 
 		logger.info("Page Loaded Successfully. Title: {}", title);
+	}
+
+	private void loadEnvironmentProperty(String propertyName, String environmentName) {
+		String value = System.getenv(environmentName);
+		if (value == null || value.isBlank()) {
+			prop.remove(propertyName);
+		} else {
+			prop.setProperty(propertyName, value);
+		}
+	}
+
+	protected static String testAccountEmail() {
+		return requiredTestAccountValue("email", "OPENCART_TEST_EMAIL");
+	}
+
+	protected static String testAccountPassword() {
+		return requiredTestAccountValue("password", "OPENCART_TEST_PASSWORD");
+	}
+
+	private static String requiredTestAccountValue(String propertyName, String environmentName) {
+		String value = prop.getProperty(propertyName);
+		if (value == null || value.isBlank()) {
+			throw new SkipException(
+					"Set " + environmentName + " to run tests that require the OpenCart test account.");
+		}
+		return value;
 	}
 
 	// ===============================================================

@@ -85,6 +85,7 @@ public class RegistrationTests extends BaseTest {
 	// ======================================================
 	@Test(groups = { "Regression", "Negative", "Registration" })
 	public void rejectsDuplicateEmail() {
+		String email = testAccountEmail();
 
 		HomePage homePage = new HomePage();
 		RegisterAccount accountPage = new RegisterAccount();
@@ -96,7 +97,6 @@ public class RegistrationTests extends BaseTest {
 		// Existing email from config
 		String firstName = RandomDataUtils.randomString().toUpperCase();
 		String lastName = RandomDataUtils.randomString().toUpperCase();
-		String email = prop.getProperty("email"); // already registered
 		String phone = RandomDataUtils.randomNumber();
 		String password = RandomDataUtils.getRandomAlphaNumeric(10);
 

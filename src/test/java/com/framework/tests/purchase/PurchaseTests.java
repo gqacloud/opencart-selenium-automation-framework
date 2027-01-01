@@ -20,6 +20,8 @@ public class PurchaseTests extends BaseTest {
 	// ======================================================
 	@Test(groups = { "Smoke", "Regression", "CoreFlow", "E2E", "Purchase", "Checkout" })
 	public void completesPurchase() {
+		String email = testAccountEmail();
+		String password = testAccountPassword();
 
 		// -------------------- Login --------------------
 		HomePage homePage = new HomePage();
@@ -27,7 +29,7 @@ public class PurchaseTests extends BaseTest {
 		homePage.clickOnLogin();
 
 		LoginPage loginPage = new LoginPage();
-		loginPage.login(prop.getProperty("email"), prop.getProperty("password"));
+		loginPage.login(email, password);
 
 		// -------------------- Test Data --------------------
 		ProductData data = JsonDataReader.loadJson(JSON_PATH, ProductData.class);
