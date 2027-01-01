@@ -99,7 +99,7 @@ public class BaseTest {
 		String appUrl = prop.getProperty("url").trim();
 		String gridUrl = prop.getProperty("grid_url", "").trim();
 
-		boolean headless = Boolean.parseBoolean(prop.getProperty("headless", "false"));
+		boolean headless = Boolean.parseBoolean(System.getProperty("headless", prop.getProperty("headless", "false")));
 		boolean incognito = Boolean.parseBoolean(prop.getProperty("incognito", "false"));
 
 		logger.info("Execution Environment : {}", exeEnv);

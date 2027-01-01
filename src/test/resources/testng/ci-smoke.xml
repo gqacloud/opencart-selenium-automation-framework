@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="CI Smoke Suite" parallel="false">
+  <test name="Safe Login Validation">
+    <classes>
+      <class name="com.framework.tests.login.LoginTests">
+        <methods>
+          <include name="rejectsInvalidCredentials" />
+          <include name="rejectsEmptyCredentials" />
+        </methods>
+      </class>
+    </classes>
+  </test>
+</suite>
